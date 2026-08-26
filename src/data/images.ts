@@ -74,21 +74,21 @@ export const galleryImages: GalleryImage[] = Array.from({ length: 32 }).map((_, 
 })
 
 export const heroImages = [
-  img('bfr-hero-1', 1920, 1080),
-  img('bfr-hero-2', 1920, 1080),
-  img('bfr-hero-3', 1920, 1080),
-  img('bfr-hero-4', 1920, 1080),
+  '/images/portfolio/IMG_3326.jpeg',
+  '/images/portfolio/IMG_3333.jpeg',
+  '/images/portfolio/IMG_3328.jpeg',
+  '/images/portfolio/IMG_3334.jpeg',
 ]
 
 export const bannerImages: Record<string, string> = {
-  Wedding: img('bfr-banner-wedding', 800, 1000),
-  Portrait: img('bfr-banner-portrait', 800, 1000),
-  Corporate: img('bfr-banner-corporate', 800, 1000),
-  Events: img('bfr-banner-events', 800, 1000),
-  Graduation: img('bfr-banner-grad', 800, 1000),
+  Wedding: '/images/services/IMG_3346.jpg',
+  Portrait: '/images/services/IMG_3347.jpg',
+  Corporate: '/images/services/IMG_3352.jpg',
+  Events: '/images/services/IMG_3353.jpg',
+  Graduation: '/images/services/IMG_3354.jpg',
   Fashion: img('bfr-banner-fashion', 800, 1000),
   Product: img('bfr-banner-product', 800, 1000),
   Drone: img('bfr-banner-drone', 800, 1000),
-  Family: img('bfr-banner-family', 800, 1000),
+  Family: '/images/services/family.JPG',
   Branding: img('bfr-banner-branding', 800, 1000),
 }
