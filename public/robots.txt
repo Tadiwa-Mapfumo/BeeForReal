@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://beeforreal.studio/sitemap.xml
