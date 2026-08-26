@@ -4,6 +4,8 @@
 export const img = (seed: string, w = 1200, h = 1500) =>
   `https://picsum.photos/seed/${seed}/${w}/${h}`
 
+export const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
+
 export type Category =
   | 'Wedding'
   | 'Portrait'
@@ -74,21 +76,21 @@ export const galleryImages: GalleryImage[] = Array.from({ length: 32 }).map((_, 
 })
 
 export const heroImages = [
-  '/images/portfolio/IMG_3326.jpeg',
-  '/images/portfolio/IMG_3333.jpeg',
-  '/images/portfolio/IMG_3328.jpeg',
-  '/images/portfolio/IMG_3334.jpeg',
+  asset('/images/portfolio/IMG_3326.jpeg'),
+  asset('/images/portfolio/IMG_3333.jpeg'),
+  asset('/images/portfolio/IMG_3328.jpeg'),
+  asset('/images/portfolio/IMG_3334.jpeg'),
 ]
 
 export const bannerImages: Record<string, string> = {
-  Wedding: '/images/services/IMG_3346.jpg',
-  Portrait: '/images/services/IMG_3347.jpg',
-  Corporate: '/images/services/IMG_3352.jpg',
-  Events: '/images/services/IMG_3353.jpg',
-  Graduation: '/images/services/IMG_3354.jpg',
-  Fashion: img('bfr-banner-fashion', 800, 1000),
-  Product: img('bfr-banner-product', 800, 1000),
-  Drone: img('bfr-banner-drone', 800, 1000),
-  Family: '/images/services/family.JPG',
-  Branding: img('bfr-banner-branding', 800, 1000),
+  Wedding: asset('/images/services/IMG_3346.jpg'),
+  Portrait: asset('/images/services/IMG_3347.jpg'),
+  Corporate: asset('/images/services/IMG_3352.jpg'),
+  Events: asset('/images/services/IMG_3353.jpg'),
+  Graduation: asset('/images/services/IMG_3354.jpg'),
+  Fashion: asset('/images/services/IMG_3354.jpg'),
+  Product: asset('/images/services/IMG_3347.jpg'),
+  Drone: asset('/images/services/IMG_3353.jpg'),
+  Family: asset('/images/services/family.JPG'),
+  Branding: asset('/images/services/IMG_3352.jpg'),
 }

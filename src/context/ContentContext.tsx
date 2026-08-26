@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { galleryImages as defaultGallery, bannerImages as defaultBanners, heroImages as defaultHero, type GalleryImage } from '../data/images'
+import { asset, galleryImages as defaultGallery, bannerImages as defaultBanners, heroImages as defaultHero, type GalleryImage } from '../data/images'
 import { team as defaultTeam, services as defaultServices, pricingTiers as defaultPricing, testimonials as defaultTestimonials, colorPresets } from '../data/content'
 import { defaultSiteSettings, type SiteSettings } from '../data/siteSettings'
 
@@ -58,6 +58,19 @@ function load(): ContentState {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return defaults
     const parsed = JSON.parse(raw)
+    const normalizePath = (image: string) => {
+      const normalized = image.replace(/^public[\\/]images[\\/]/, '/images/').replace(/\\/g, '/')
+      return normalized.startsWith('/images/') ? asset(normalized) : normalized
+    }
+    const hero = parsed.hero?.map((image: string) => normalizePath(image))
+    const banners = Object.fromEntries(
+      Object.entries({ ...defaultBanners, ...parsed.banners }).map(([key, image]) => [
+        key,
+        normalizePath(String(image)).replace('/images/services/family.jpg', '/images/services/family.JPG').includes('picsum.photos')
+          ? defaultBanners[key]
+          : normalizePath(String(image)).replace('/images/services/family.jpg', '/images/services/family.JPG'),
+      ]),
+    )
     const siteSettings = { ...defaults.siteSettings, ...parsed.siteSettings }
     if (siteSettings.contactPhone === '+27 72 555 0194') siteSettings.contactPhone = defaults.siteSettings.contactPhone
     if (siteSettings.contactEmail === 'hello@beeforreal.studio') siteSettings.contactEmail = defaults.siteSettings.contactEmail
@@ -73,7 +86,7 @@ function load(): ContentState {
     const team = parsed.team?.map((member: TeamMember, index: number) =>
       member.photo.includes('picsum.photos') ? { ...member, photo: defaultTeam[index % defaultTeam.length].photo } : member,
     )
-    return { ...defaults, ...parsed, siteSettings, ...(services ? { services } : {}), ...(team ? { team } : {}) }
+    return { ...defaults, ...parsed, siteSettings, ...(hero ? { hero } : {}), banners, ...(services ? { services } : {}), ...(team ? { team } : {}) }
   } catch {
     return defaults
   }
